@@ -1,0 +1,6 @@
+CnC-OCR Documentation
+=====================
+
+*Note: This documentation is not yet complete. Please bear with us as we improve the documentation for our toolchain.*
+
+Please use the [issues tracker](../issues/) to ask questions about CnC-OCR, or request enhancements to this documentation.
