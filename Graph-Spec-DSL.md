@@ -24,3 +24,8 @@ The _«context»_ begins with the identifier `$context`, followed by a pair of b
         int a, b, c;
         double x, y, z;
     };
+
+### Item Collection Declarations
+
+Each _«item-collection»_ has the following general structure:
+`[` _«data-type»_ _«collection-name»_ `:` _«tag-id0»_`,` _«tag-id1»_`,` ... `]` `;`
