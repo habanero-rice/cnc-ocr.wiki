@@ -9,4 +9,4 @@ Sections
 --------
 
 * [Installation and setup](Setup)
-* [Graph specification language](SpecDSL)
+* [Graph specification language](Graph Spec DSL)
