@@ -40,3 +40,6 @@ Some examples of item collection declarations:
     [ double *Lkji: i, j, k ];
     [ double ts: x ];
     [ struct timeval startTime: () ];
+
+### Function I/O Declarations
+
