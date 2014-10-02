@@ -55,3 +55,5 @@ The *inputs* clause should always be emitted for the `init` function, and same f
 `(` _«collection-name»_ `:` _«tag-id0»_`,` _«tag-id1»_`,` ... `)`
 
 The _«collection-name»_ is a single identifier used to identify the step collection. For the pseudo-steps, the special identifiers `$init` and `$finalize` are used. The portion after the colon is a list of identifiers used to specify the shape of the function's tag. These identifiers are used in the _tag functions_ for the item and step instance references in the input and output clauses.
+
+Item and step instance references have the same form as their declaration, except that they _key_ and _tag_ components comma-separated lists of host-language _expressions_ rather than identifiers. These expressions should be declared in terms of the tag component identifiers of the function for that input/output clause.
