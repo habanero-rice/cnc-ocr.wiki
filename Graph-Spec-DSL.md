@@ -70,3 +70,9 @@ Item and step instance references have the same form as their declaration, excep
         ( addToRightEdge: 1, 1 );
 
     ( $finalize: n, k ) <- [ cells: n, k ]; 
+
+#### Item Instance Binding
+
+Item instance references can optionally be bound to a local name for use in a function's implementation:
+
+`[` _«instance-name»_ `@` _«collection-name»_ `:` _«key-id0»_`,` _«key-id1»_`,` ... `]`
