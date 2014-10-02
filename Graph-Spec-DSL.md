@@ -27,9 +27,9 @@ The _«context»_ begins with the identifier `$context`, followed by a pair of b
 
 ### Item Collection Declarations
 
-Each _«item-collection»_ has the following general structure:
+Item collections are always denoted by square brackets, corresponding to the rectangle representation used for item collections in the graphic CnC representation. Each _«item-collection»_ has the following general structure:
 
-`[` _«data-type»_ _«collection-name»_ `:` _«tag-id0»_`,` _«tag-id1»_`,` ... `]` `;`
+`[` _«data-type»_ _«collection-name»_ `:` _«key-id0»_`,` _«key-id1»_`,` ... `]` `;`
 
 The _«data-type»_ _«collection-name»_ portion of the declaration should just look like a variable declaration in the host language. The current version should support most C types. However, there are a few cases that will not work, such as function pointers. If you have a complex data type you might consider using a `typedef` in your application's _AppName_defs.h_ file, and used the type alias in the graph spec. To declare an array of some item type, simply use a pointer. The generated CnC-API includes parameters for creating items that contain some _count_ of elements of the type referenced by the pointer.
 
@@ -49,3 +49,8 @@ Functions cover all step functions as well as the pseudo-steps `init` and `final
 * An optional *inputs* clause, starting with the `<-` symbol, followed by one or more item instance references.
 * An optional *outputs* clause, starting with the `->` symbol, followed by one or more step or item instance references.
 * As with everything else, it's terminated by a trailing semicolon.
+
+The *inputs* clause should always be emitted for the `init` function, and same for the _outputs_ clause for the _finalize_ function. Step collections (along with the pseudo-steps) are always denoted by round brackets, corresponding to the ellipse representation used for step collections in the graphic CnC representation. A function declaration has the following form:
+
+`(` _«collection-name»_ `:` _«tag-id0»_`,` _«tag-id1»_`,` ... `)`
+
