@@ -75,4 +75,4 @@ Item and step instance references have the same form as their declaration, excep
 
 Item instance references can optionally be bound to a local name for use in a function's implementation:
 
-`[` _«instance-name»_ `@` _«collection-name»_ `:` _«key-id0»_`,` _«key-id1»_`,` ... `]`
+`[` _«instance-name»_ `@` _«collection-name»_ `:` _«key-expr0»_`,` _«key-expr1»_`,` ... `]`
