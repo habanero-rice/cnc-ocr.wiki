@@ -43,3 +43,9 @@ Some examples of item collection declarations:
 
 ### Function I/O Declarations
 
+Functions cover all step functions as well as the pseudo-steps `init` and `finalize`. Functions are declared with all of their input and output relationships relative to the other collections. Function I/O declarations have the following components:
+
+* Declaration of the function, with its _name_ and _tag_.
+* An optional *inputs* clause, starting with the `<-` symbol, followed by one or more item instance references.
+* An optional *outputs* clause, starting with the `->` symbol, followed by one or more step or item instance references.
+* As with everything else, it's terminated by a trailing semicolon.
