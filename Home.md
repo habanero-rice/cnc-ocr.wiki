@@ -10,3 +10,5 @@ Sections
 
 * [Installation and setup](Setup)
 * [Graph specification language](Graph Spec DSL)
+* [Graph translator tool](Graph Translator)
+* [Building and running applications](Building and Running)
