@@ -8,7 +8,7 @@ directory structure is as follows:
  * `xstack/` : the root xstack source directory
  * `xstack/ocr/` : the source root for OCR
  * `xstack/hll/` : high-level-libraries for OCR
- * `xstack/hll/cncocr/` : CnC-OCR root directory (name doesn't matter)
+ * `xstack/hll/cnc-ocr/` : CnC-OCR root directory (name doesn't matter)
 
 If you don't have a copy of the xstack repository, you can still mimic this
 directory structure to get the expected behavior. To set the needed environment
