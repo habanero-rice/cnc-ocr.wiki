@@ -79,10 +79,10 @@ Item instance references can optionally be bound to a local name for use in a fu
 
 `[` _«instance-name»_ `@` _«collection-name»_ `:` _«key-expr0»_`,` _«key-expr1»_`,` ... `]`
 
-For example, in the step I/O declaration for `addToInside` above, the step has two different inputs from the `cells` item collection. By default, the generated function will use the name `cells` for these parameters, appending integers to the end of the identifiers. In this case, you would end up with two parameters named `cells0` and `cells1`. If we wanted more succinct names instead, such as `a` and `b`, we could change the definition as follows:
+For example, in the step I/O declaration for `addToInside` above, the step has two different inputs from the `cells` item collection, and one output from the same collection. By default, the generated function will use the name `cells` for these values, appending integers to the end of the identifiers. In this case, you would end up with two parameters named `cells0` and `cells1`, and an output variable named `cells2`. If we wanted more succinct names instead, such as `a`, `b` and `c`, we could change the definition as follows:
 
     ( addToInside:     row,   col   )
      <- [ a @ cells:   row-1, col-1 ],
         [ b @ cells:   row-1, col   ]
-     -> [ cells:       row,   col   ],
+     -> [ c @ cells:   row,   col   ],
         ( addToInside: row+1, col   );
