@@ -25,6 +25,8 @@ The _«context»_ begins with the identifier `$context`, followed by a pair of b
         double x, y, z;
     };
 
+The _«context»_ declaration is optional. You can safely leave it out if your application doesn't need to store any parameters in the "global" context for your graph.
+
 ### Item Collection Declarations
 
 Item collections are always denoted by square brackets, corresponding to the rectangle representation used for item collections in the graphic CnC representation. Each _«item-collection»_ has the following general structure:
@@ -76,3 +78,11 @@ Item and step instance references have the same form as their declaration, excep
 Item instance references can optionally be bound to a local name for use in a function's implementation:
 
 `[` _«instance-name»_ `@` _«collection-name»_ `:` _«key-expr0»_`,` _«key-expr1»_`,` ... `]`
+
+For example, in the step I/O declaration for `addToInside` above, the step has two different inputs from the `cells` item collection. By default, the generated function will use the name `cells` for these parameters, appending integers to the end of the identifiers. In this case, you would end up with two parameters named `cells0` and `cells1`. If we wanted more succinct names instead, such as `a` and `b`, we could change the definition as follows:
+
+    ( addToInside:     row,   col   )
+     <- [ a @ cells:   row-1, col-1 ],
+        [ b @ cells:   row-1, col   ]
+     -> [ cells:       row,   col   ],
+        ( addToInside: row+1, col   );
