@@ -61,8 +61,8 @@ The _«collection-name»_ is a single identifier used to identify the step colle
 Item and step instance references have the same form as their declaration, except that they _key_ and _tag_ components comma-separated lists of host-language _expressions_ rather than identifiers. These expressions should be declared in terms of the tag component identifiers of the function for that input/output clause. This allows the CnC-OCR runtime to determine the inputs and outputs of a step (or psuedo-step) based on its unique tag. Here are some examples of function I/O declarations:
 
     ( addToInside:     row,   col   )
-     <- [ cells:   row-1, col-1 ],
-        [ cells:   row-1, col   ]
+     <- [ cells:       row-1, col-1 ],
+        [ cells:       row-1, col   ]
      -> [ cells:       row,   col   ],
         ( addToInside: row+1, col   );
 
