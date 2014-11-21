@@ -1,6 +1,6 @@
 # The Graph Spec Language
 
-CnC-OCR uses a graph specification file to generate a lot of the scaffolding code needed to interface CnC with the Open Community Runtime (OCR). It also uses the graph spec to generate some skeleton code for the user's CnC step functions. This page explains the ASCII representation used for this declarative specification.
+CnC-OCR uses a graph specification file to generate a lot of the scaffolding code needed to interface CnC with the Open Community Runtime (OCR). It also uses the graph spec to generate some skeleton code for the user's CnC step functions. This page explains the ASCII representation used for this declarative CnC graph specification.
 
 ## Structure
 
@@ -29,7 +29,7 @@ The _«context»_ declaration is optional. You can safely leave it out if your a
 
 ### Item Collection Declarations
 
-Item collections are always denoted by square brackets, corresponding to the rectangle representation used for item collections in the graphic CnC representation. Each _«item-collection»_ has the following general structure:
+Item collections are always denoted by square brackets, corresponding to the rectangle representation used for item collections in the graphical CnC representation. Each _«item-collection»_ has the following general structure:
 
 `[` _«data-type»_ _«collection-name»_ `:` _«key-id0»_`,` _«key-id1»_`,` ... `]` `;`
 
@@ -45,7 +45,7 @@ Some examples of item collection declarations:
 
 ### Function I/O Declarations
 
-Functions cover all step functions as well as the pseudo-steps `init` and `finalize`. Functions are declared with all of their input and output relationships relative to the other collections. Function I/O declarations have the following components:
+Functions include all step functions as well as the pseudo-steps `init` and `finalize`. Functions are declared with all of their input and output relationships relative to the other collections. Function I/O declarations have the following components:
 
 * Declaration of the function, with its _name_ and _tag_.
 * An optional *inputs* clause, starting with the `<-` symbol, followed by one or more item instance references.
