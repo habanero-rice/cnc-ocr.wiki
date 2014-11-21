@@ -43,9 +43,11 @@ Some examples of item collection declarations:
     [ double ts: x ];
     [ struct timeval startTime: () ];
 
-### Function I/O Declarations
+### Function Declarations
 
-Functions include all step functions as well as the pseudo-steps `init` and `finalize`. Functions are declared with all of their input and output relationships relative to the other collections. Function I/O declarations have the following components:
+Functions include all step functions as well as the pseudo-steps `init` and `finalize`. Functions are declared with all of their input and output relationships relative to the other collections. Thus, a function declaration is actually a full specification of the I/O relationship for that function relative to the step and item collections declared in the graph. There should be a relationship declared for each item read, each item put, and each step prescribed within an instance of the function.
+
+Function declarations have the following components:
 
 * Declaration of the function, with its _name_ and _tag_.
 * An optional *inputs* clause, starting with the `<-` symbol, followed by one or more item instance references.
@@ -72,6 +74,8 @@ Item and step instance references have the same form as their declaration, excep
         ( addToRightEdge: 1, 1 );
 
     ( $finalize: n, k ) <- [ cells: n, k ]; 
+
+Note that while the input relationships must be specified exactly, the output relationships are not as strict. The translator tool needs exact input relationships in order to create step instances with the correct inputs, but the output relationships are only used to generate skeleton code for the user. It's still good practice to include the output relationships in the graph specification, but if a particular output relationship is too complex to express in the specification, it can be simplified or omitted. This also means that outputs listed might actually be conditional outputs in the function's implementation.
 
 #### Item Instance Binding
 
