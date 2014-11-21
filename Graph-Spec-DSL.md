@@ -14,7 +14,7 @@ All CnC graph specifications should have the following structure:
 
 ### Comments and Whitespace
 
-The graph spec supports C-style block comments (`/* ... */`) and C++-style line comments (`// ...`). Whitespace is not significant since all declarations are terminated a sentinal (e.g. `;` or `,`).
+The graph spec supports C-style block comments (`/* ... */`) and C++-style line comments (`// ...`). Whitespace is not significant since all declarations are terminated by a sentinal (e.g. `;` or `,`).
 
 ### Context
 
