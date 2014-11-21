@@ -1,6 +1,6 @@
 # The Graph Spec Language
 
-CnC-OCR uses a graph specification file to generate a lot of the scaffolding code needed to interface CnC with the OCR runtime. It also uses the graph spec to generate some stub code for the user's CnC step functions. This page explains the ASCII representation used for this declarative specification.
+CnC-OCR uses a graph specification file to generate a lot of the scaffolding code needed to interface CnC with the Open Community Runtime (OCR). It also uses the graph spec to generate some stub code for the user's CnC step functions. This page explains the ASCII representation used for this declarative specification.
 
 ## Structure
 
