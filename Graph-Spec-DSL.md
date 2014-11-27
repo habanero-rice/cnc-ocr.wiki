@@ -54,7 +54,7 @@ Function declarations have the following components:
 * An optional *outputs* clause, starting with the `->` symbol, followed by one or more step or item instance references.
 * As with everything else, it's terminated by a trailing semicolon.
 
-The *inputs* clause should always be emitted for the `init` function, and same for the _outputs_ clause for the _finalize_ function. Step collections (along with the pseudo-steps) are always denoted by round brackets, corresponding to the ellipse representation used for step collections in the graphic CnC representation. A function declaration has the following form:
+The *inputs* clause should always be omitted for the `init` function, and same for the _outputs_ clause for the _finalize_ function. Step collections (along with the pseudo-steps) are always denoted by round brackets, corresponding to the ellipse representation used for step collections in the graphic CnC representation. A function declaration has the following form:
 
 `(` _«collection-name»_ `:` _«tag-id0»_`,` _«tag-id1»_`,` ... `)`
 
