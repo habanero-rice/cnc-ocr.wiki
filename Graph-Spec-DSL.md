@@ -45,7 +45,7 @@ Some examples of item collection declarations:
 
 ### Function Declarations
 
-Functions include all step functions as well as the pseudo-steps `init` and `finalize`. Functions are declared with all of their input and output relationships relative to the other collections. Thus, a function declaration is actually a full specification of the I/O relationship for that function relative to the step and item collections declared in the graph. There should be a relationship declared for each item read, each item put, and each step prescribed within an instance of the function.
+Functions include all step functions as well as the pseudo-steps `$init` and `$finalize`. Functions are declared with all of their input and output relationships relative to the other collections. Thus, a function declaration is actually a full specification of the I/O relationship for that function relative to the step and item collections declared in the graph. There should be a relationship declared for each item read, each item put, and each step prescribed within an instance of the function.
 
 Function declarations have the following components:
 
@@ -54,7 +54,11 @@ Function declarations have the following components:
 * An optional *outputs* clause, starting with the `->` symbol, followed by one or more step or item instance references.
 * As with everything else, it's terminated by a trailing semicolon.
 
-The *inputs* clause should always be omitted for the `init` function, and same for the _outputs_ clause for the _finalize_ function. Step collections (along with the pseudo-steps) are always denoted by round brackets, corresponding to the ellipse representation used for step collections in the graphic CnC representation. A function declaration has the following form:
+The *inputs* clause should always be omitted for the `$init` function, and same for the _outputs_ clause for the `$finalize` function.
+
+#### Step Declaration
+
+Step collections (along with the pseudo-steps) are always denoted by round brackets, corresponding to the ellipse representation used for step collections in the graphic CnC representation. A function declaration has the following form:
 
 `(` _«collection-name»_ `:` _«tag-id0»_`,` _«tag-id1»_`,` ... `)`
 
