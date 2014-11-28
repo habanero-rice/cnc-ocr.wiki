@@ -45,7 +45,7 @@ Some examples of item collection declarations:
 
 ### Function Declarations
 
-Functions include all step functions as well as the pseudo-steps `$init` and `$finalize`. Functions are declared with all of their input and output relationships relative to the other collections. Thus, a function declaration is actually a full specification of the I/O relationship for that function relative to the step and item collections declared in the graph. There should be a relationship declared for each item read, each item put, and each step prescribed within an instance of the function.
+Functions include all step functions as well as the pseudo-steps `$init` and `$finalize`. Functions are declared with all of their input and output relationships relative to the other collections. Thus, a function declaration is actually a full specification of the I/O relationship for that function relative to the step and item collections declared in the graph. There should be a relationship declared for each item read, each item put, and each step prescribed by an instance of the function.
 
 Function declarations have the following components:
 
@@ -64,6 +64,8 @@ Step collections (along with the pseudo-steps) are always denoted by round brack
 
 The _«collection-name»_ is a single identifier used to identify the step collection. For the pseudo-steps, the special identifiers `$init` and `$finalize` are used. The portion after the colon is a list of identifiers used to specify the shape of the function's tag. These identifiers are used in the _tag functions_ for the item and step instance references in the input and output clauses.
 
+#### Collection Instance References
+
 Item and step instance references have the same form as their declaration, except that they _key_ and _tag_ components comma-separated lists of host-language _expressions_ rather than identifiers. These expressions should be declared in terms of the tag component identifiers of the function for that input/output clause. This allows the CnC-OCR runtime to determine the inputs and outputs of a step (or psuedo-step) based on its unique tag. Here are some examples of function I/O declarations:
 
     ( addToInside:     row,   col   )
@@ -81,7 +83,7 @@ Item and step instance references have the same form as their declaration, excep
 
 Note that while the input relationships must be specified exactly, the output relationships are not as strict. The translator tool needs exact input relationships in order to create step instances with the correct inputs, but the output relationships are only used to generate skeleton code for the user. It's still good practice to include the output relationships in the graph specification, but if a particular output relationship is too complex to express in the specification, it can be simplified or omitted. This also means that outputs listed might actually be conditional outputs in the function's implementation.
 
-#### Item Instance Binding
+##### Item Instance Binding
 
 Item instance references can optionally be bound to a local name for use in a function's implementation:
 
@@ -94,3 +96,10 @@ For example, in the step I/O declaration for `addToInside` above, the step has t
         [ b @ cells:   row-1, col   ]
      -> [ c @ cells:   row,   col   ],
         ( addToInside: row+1, col   );
+
+<!-- TODO
+
+##### Tag Ranges
+`$range` and `$rangeTo`
+
+-->
