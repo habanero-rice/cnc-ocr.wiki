@@ -97,9 +97,26 @@ For example, in the step I/O declaration for `addToInside` above, the step has t
      -> [ c @ cells:   row,   col   ],
         ( addToInside: row+1, col   );
 
-<!-- TODO
-
 ##### Tag Ranges
-`$range` and `$rangeTo`
+
+We provide two built-in functions for specifying _ranged_ key/tag components: `$range` and `$rangeTo`. Both functions take a _start_ and an _end_ argument. The _end_ is exclusive for `$range`, but inclusive for `$rangeTo`. Both functions also have a single-argument variant, where the _start_ value is assumed to be zero. In other words, `$rangeTo(a, b)` is equivalent to `$range(a, b+1)`, and `$range(x)` is equivalent to `$range(0, x)`.
+
+Ranges can be used on input or output instances. Let's say that we have an application that creates 5 item instances, updates them "iteratively" in some processing step, and then reads the results after 10 iterations. Here is an example of how we might specify this application using ranges:
+
+    [ SomeType data: index, iter ];
+
+    ( $initialize: () )
+     -> [ data: $rangeTo(1, 5), 0 ],
+        ( process: $rangeTo(1, 5), $rangeTo(1, 10) );
+
+    ( process: index, iter )
+     -> [ in  @ data: index, iter-1 ]
+     <- [ out @ data: index, iter   ];
+
+    ( $finalize: () ) <- [ data: $rangeTo(1, 5), 10 ];
+
+<!-- TODO:
+
+##### Conditional I/O
 
 -->
