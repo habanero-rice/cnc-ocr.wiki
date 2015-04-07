@@ -115,8 +115,12 @@ Ranges can be used on input or output instances. Let's say that we have an appli
 
     ( $finalize: () ) <- [ data: $rangeTo(1, 5), 10 ];
 
-<!-- TODO:
-
 ##### Conditional I/O
 
--->
+Not all applications have completely static input / output relationships. Sometimes it is helpful if we can make an input or output instance conditional. Let's say we have a compute step that depends on a data item at `i`, and at `i-1`. However, the step with tag `i=0` does not have a corresponding `i-1` value. We can make the `i-1` input conditional by using the `$when` built-in with a condition:
+
+    ( compute: i )
+      <- [ x @ data: i-1 ] $when(i > 0),
+         [ y @ data: i   ];
+
+If `data` has a pointer type, then `x` will be null when the condition is false.
