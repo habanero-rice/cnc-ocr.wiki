@@ -8,7 +8,7 @@ All CnC graph specifications should have the following structure:
 
 * Begins with an optional _«context»_ declaration
 * Zero or more _«item-collection»_ declarations
-* One or more _«function-io»_ declarations
+* Multiple _«function-io»_ declarations
 
 ## Syntax
 
