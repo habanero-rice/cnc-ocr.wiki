@@ -110,8 +110,8 @@ Ranges can be used on input or output instances. Let's say that we have an appli
         ( process: $rangeTo(1, 5), $rangeTo(1, 10) );
 
     ( process: index, iter )
-     -> [ in  @ data: index, iter-1 ]
-     <- [ out @ data: index, iter   ];
+     <- [ in  @ data: index, iter-1 ]
+     -> [ out @ data: index, iter   ];
 
     ( $finalize: () ) <- [ data: $rangeTo(1, 5), 10 ];
 
