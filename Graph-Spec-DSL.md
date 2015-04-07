@@ -123,4 +123,4 @@ Not all applications have completely static input / output relationships. Someti
       <- [ x @ data: i-1 ] $when(i > 0),
          [ y @ data: i   ];
 
-If `data` has a pointer type, then `x` will be null when the condition is false.
+If `data` has a pointer type, then `x` will be null when the condition is false. Conditions are currently not supported for inputs with raw (non-pointer) types.
