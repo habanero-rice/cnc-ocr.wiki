@@ -45,7 +45,7 @@ Some examples of item collection declarations:
 
 ### Function Declarations
 
-Functions include all step functions as well as the pseudo-steps `$init` and `$finalize`. Functions are declared with all of their input and output relationships relative to the other collections. Thus, a function declaration is actually a full specification of the I/O relationship for that function relative to the step and item collections declared in the graph. There should be a relationship declared for each item read, each item put, and each step prescribed by an instance of the function.
+Functions include all step functions as well as the pseudo-steps `$initialize` and `$finalize`. Functions are declared with all of their input and output relationships relative to the other collections. Thus, a function declaration is actually a full specification of the I/O relationship for that function relative to the step and item collections declared in the graph. There should be a relationship declared for each item read, each item put, and each step prescribed by an instance of the function.
 
 Function declarations have the following components:
 
@@ -54,7 +54,7 @@ Function declarations have the following components:
 * An optional *outputs* clause, starting with the `->` symbol, and followed by one or more step or item instance references.
 * As with everything else, it's terminated by a trailing semicolon.
 
-The *inputs* clause should always be omitted for the `$init` function, and same for the _outputs_ clause for the `$finalize` function.
+The *inputs* clause should always be omitted for the `$initialize` function, and same for the _outputs_ clause for the `$finalize` function.
 
 #### Step Declaration
 
@@ -62,7 +62,7 @@ Step collections (along with the pseudo-steps) are always denoted by round brack
 
 `(` _«collection-name»_ `:` _«tag-id0»_`,` _«tag-id1»_`,` ... `)`
 
-The _«collection-name»_ is a single identifier used to identify the step collection. For the pseudo-steps, the special identifiers `$init` and `$finalize` are used. The portion after the colon is a list of identifiers used to specify the shape of the function's tag. These identifiers are used in the _tag functions_ for the item and step instance references in the input and output clauses.
+The _«collection-name»_ is a single identifier used to identify the step collection. For the pseudo-steps, the special identifiers `$initialize` and `$finalize` are used. The portion after the colon is a list of identifiers used to specify the shape of the function's tag. These identifiers are used in the _tag functions_ for the item and step instance references in the input and output clauses.
 
 #### Collection Instance References
 
@@ -74,7 +74,7 @@ Item and step instance references have the same form as their declaration, excep
      -> [ cells:       row,   col   ],
         ( addToInside: row+1, col   );
 
-    ( $init: () )
+    ( $initialize: () )
      -> [ cells:          0, 0 ],
         ( addToLeftEdge:  1, 0 ),
         ( addToRightEdge: 1, 1 );
