@@ -106,7 +106,7 @@ Ranges can be used on input or output instances. Let's say that we have an appli
     [ SomeType data: index, iter ];
 
     ( $initialize: () )
-     -> [ data: $rangeTo(1, 5), 0 ],
+     -> [ data:    $rangeTo(1, 5), 0 ],
         ( process: $rangeTo(1, 5), $rangeTo(1, 10) );
 
     ( process: index, iter )
