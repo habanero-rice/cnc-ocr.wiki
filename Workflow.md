@@ -1,4 +1,4 @@
-CnC-OCR workflow and Toolchain Overview
+CnC-OCR Workflow and Toolchain Overview
 =======================================
 
 ## The CnC programming model
