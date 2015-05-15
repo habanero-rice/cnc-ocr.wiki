@@ -1,15 +1,17 @@
-CnC-OCR Documentation
-=====================
+CnC-OCR References
+==================
 
-*Note: This documentation is not yet complete. Please bear with us as we improve the documentation for our toolchain.*
+***Note: The source code available through this Github repository is not the latest stable version of CnC-OCR. Please see the [installation and setup](Setup) section for instructions on how to clone from the X-Stack public Git server.***
 
 Please use the [issues tracker](../issues/) to ask questions about CnC-OCR, or request enhancements to this documentation.
 
-Sections
---------
+## Documentation
 
 * [Installation and setup](Setup)
+* [Workflow and toolchain overview](Workflow)
 * [Graph specification language](Graph Spec DSL)
-* [Graph translator tool](Graph Translator)
-* [Working with the generated code](Generated Code)
-* [Building and running applications](Building and Running)
+* [CnC C API](API)
+
+## Tutorials
+
+* [Tutorial - Creating a 1D Stencil app in CnC-OCR](Tutorial)
