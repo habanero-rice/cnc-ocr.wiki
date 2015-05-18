@@ -14,4 +14,4 @@ Please use the [issues tracker](../issues/) to ask questions about CnC-OCR, or r
 
 ## Tutorials
 
-* [Tutorial - Creating a 1D Stencil app in CnC-OCR](Tutorial)
+* [Tutorial - Creating a 1D Stencil app in CnC-OCR (pdf)](https://wiki.rice.edu/confluence/download/attachments/17735877/CnC-OCR%20Tutorial.pdf)
