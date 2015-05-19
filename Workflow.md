@@ -42,6 +42,36 @@ The CnC-OCR application developer should only need to edit the source files in t
 
 ### 4. Compile and run the application
 
-The generated Makefile provides default targets for building and running the CnC-OCR application. Launching the application via `make` ensures that the environment is correctly configured to run OCR. Simply running `make run` should compile and launch the application (with no arguments). Additional parameters can be passed to the application via the `WORKLOAD_ARGS` variable. For example: `make run WORKLOAD_ARGS="arg1 arg2 ... argN"`
+The generated Makefile provides default targets for building and running the CnC-OCR application. Launching the application via `make` ensures that the environment is correctly configured to run OCR. Simply running `make run` should compile and launch the application (with no arguments). Additional parameters can be passed to the application via the `WORKLOAD_ARGS` variable. For example:
+
+    make run WORKLOAD_ARGS="arg1 arg2 ... argN"
+
+### 5. Running with MPI or on the TG hardware simulator
+
+By default, the Makefile generated for your CnC-OCR project is set to use the <i>x86-pthread-x86</i> (shared memory) version of OCR. The generated scaffolding code is also optimized for running single-node. To run distributed using MPI, you must first re-generate the scaffolding code:
+
+    cncocr_t --distributed
+
+Re-running the CnC graph translator will only overwrite the generated code in the `cncocr_support` directory (all files that may be overwritten have an explicit warning in a comment at the top of the file).
+Now you can use `make` to run the application using the <i>x86-pthread-mpi</i> runtime:
+
+    OCR_TYPE=x86-pthread-mpi OCR_NODEFILE=hosts.txt make run WORKLOAD_ARGS="arg1 arg2 ... argN"
+
+Note that to run with the distributed runtime, you must either provide an `OCR_NODEFILE` (a text file with a single hostname on each line), or set `OCR_NUM_NODES` to tell how many MPI processes to launch.
+
+Similarly, running on the TG hardware simulator (FSim) requires regenerating some files using the translator tool:
+
+    cncocr_t --fsim
+
+When invoked with the `--fsim` option, the translator tool will generate a `Makefile.tg` for use with FSim.
+You can use this new Makefile to build and launch your application with FSim:
+
+    make -f Makefile.tg run WORKLOAD_ARGS="arg1 arg2 ... argN"
+
+Console output is not printed by default for TG applications. After running your application, you can print the console output using the `print` target:
+
+    make -f Makefile.tg print
+
+## Further reading
 
 _Please see the [wiki homepage](Home) for more in-depth tutorials on using the CnC-OCR toolchain for application development._
