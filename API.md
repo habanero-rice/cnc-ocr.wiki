@@ -19,7 +19,7 @@ Entry point to the CnC-OCR application. The `argc` and `argv` parameters contain
 
 ### <tt>void <i>G</i>_cncInitialize(<i>G</i>Args *args, <i>G</i>Ctx *ctx)</tt>
 ### <tt>void <i>G</i>_cncFinalize(cncTag_t <i>t0</i>, ..., cncTag_t <i>tN</i>, <i>G</i>Ctx *ctx)</tt>
-### <tt>void <i>S</i>(cncTag_t <i>t0</i>, ..., cncTag_t <i>tN</i>, <i>TX x</i>, ..., <i>TZ z</i>, <i>G</i>Ctx *ctx)</tt>
+### <tt>void <i>G</i>_<i>S</i>(cncTag_t <i>t0</i>, ..., cncTag_t <i>tN</i>, <i>TX x</i>, ..., <i>TZ z</i>, <i>G</i>Ctx *ctx)</tt>
 
 ## CnC graph operations
 
