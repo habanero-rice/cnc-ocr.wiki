@@ -17,8 +17,8 @@ A struct used for passing arguments from external (environment) code into the Cn
 ### <tt>int cncMain(int argc, char *argv[])</tt>
 Entry point to the CnC-OCR application. The `argc` and `argv` parameters contain the command line parameters passed to the application, just as in a vanilla C `main` function.
 
-### <tt>void <i>G</i>_init(<i>G</i>Args *args, <i>G</i>Ctx *ctx)</tt>
-### <tt>void <i>G</i>_finalize(cncTag_t <i>t0</i>, ..., cncTag_t <i>tN</i>, <i>G</i>Ctx *ctx)</tt>
+### <tt>void <i>G</i>_cncInitialize(<i>G</i>Args *args, <i>G</i>Ctx *ctx)</tt>
+### <tt>void <i>G</i>_cncFinalize(cncTag_t <i>t0</i>, ..., cncTag_t <i>tN</i>, <i>G</i>Ctx *ctx)</tt>
 ### <tt>void <i>S</i>(cncTag_t <i>t0</i>, ..., cncTag_t <i>tN</i>, <i>TX x</i>, ..., <i>TZ z</i>, <i>G</i>Ctx *ctx)</tt>
 
 ## CnC graph operations
@@ -33,10 +33,11 @@ Entry point to the CnC-OCR application. The `argc` and `argv` parameters contain
 
 ## CnC item operations
 
-### <tt><i>T</i> *cncCreateItem_<i>I</i>()</tt>
-### <tt><i>T</i> *cncCreateItemVector_<i>I</i>(size_t count)</tt>
-### <tt><i>T</i> *cncCreateItemSized_<i>I</i>(size_t bytes)</tt>
+### <tt><i>T</i> *cncItemCreate_<i>I</i>()</tt>
+### <tt><i>T</i> *cncItemCreateVector_<i>I</i>(size_t count)</tt>
+### <tt><i>T</i> *cncItemCreateSized_<i>I</i>(size_t bytes)</tt>
 This variant is useful for items with flexibly-sized types.
+### <tt>void cncItemDestroy(void *item)</tt>
 
 ### <tt>void cncPut_<i>I</i>(<i>T</i> *item, cncTag_t <i>k0</i>, ..., cncTag_t <i>kN</i>, <i>G</i>Ctx *ctx)</tt>
 Note that there's no corresponding "get" operation. The gets are handled automatically in the generated code.
