@@ -5,13 +5,16 @@ CnC-OCR References
 
 Please use the [issues tracker](../issues/) to ask questions about CnC-OCR, or request enhancements to this documentation.
 
-## Documentation
+## Getting Started
 
 * [Installation and setup](Setup)
 * [Workflow and toolchain overview](Workflow)
-* [Graph specification language](Graph Spec DSL)
-* [CnC C API](API)
 
 ## Tutorials
 
 * [Tutorial - Creating a 1D Stencil app in CnC-OCR (pdf)](https://wiki.rice.edu/confluence/download/attachments/17735877/CnC-OCR%20Tutorial.pdf)
+
+## Language / Runtime Details
+
+* [Graph specification language](Graph Spec DSL)
+* [CnC C API](API)
