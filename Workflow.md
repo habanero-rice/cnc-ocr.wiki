@@ -48,14 +48,14 @@ The generated Makefile provides default targets for building and running the CnC
 
 ### 5. Running with MPI or on the TG hardware simulator
 
-By default, the Makefile generated for your CnC-OCR project is set to use the <i>x86-pthread-x86</i> (shared memory) version of OCR. The generated scaffolding code is also optimized for running single-node. To run distributed using MPI, you must first re-generate the scaffolding code:
+By default, the Makefile generated for your CnC-OCR project is set to use the <i>x86</i> (shared memory) version of OCR. The generated scaffolding code is also optimized for running single-node. To run distributed using MPI, you must first re-generate the scaffolding code:
 
     cncocr_t --distributed
 
 Re-running the CnC graph translator will only overwrite the generated code in the `cncocr_support` directory (all files that may be overwritten have an explicit warning in a comment at the top of the file).
-Now you can use `make` to run the application using the <i>x86-pthread-mpi</i> runtime:
+Now you can use `make` to run the application using the <i>x86-mpi</i> runtime:
 
-    OCR_TYPE=x86-pthread-mpi OCR_NODEFILE=hosts.txt make run WORKLOAD_ARGS="arg1 arg2 ... argN"
+    OCR_TYPE=x86-mpi OCR_NODEFILE=hosts.txt make run WORKLOAD_ARGS="arg1 arg2 ... argN"
 
 Note that to run with the distributed runtime, you must either provide an `OCR_NODEFILE` (a text file with a single hostname on each line), or set `OCR_NUM_NODES` to tell how many MPI processes to launch.
 
