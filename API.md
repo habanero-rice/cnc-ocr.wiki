@@ -4,6 +4,7 @@ CnC-OCR (C language) API
 <tt><i>G</i></tt> stands for the graph name. <tt><i>S</i></tt> stands for a step collection name.
 <tt><i>t0</i></tt>, ..., <tt><i>tN</i></tt> stand for step tag component names. <tt><i>I</i></tt> stands for an item collection name. <tt><i>k0</i></tt>, ..., <tt><i>kN</i></tt> stand for item key component names.
 
+
 ## Data structures
 
 ### <tt><i>G</i>Ctx</tt>
@@ -38,31 +39,80 @@ This function might use file I/O or manipulate non-CnC data structures to produc
 ## CnC graph operations
 
 ### <tt><i>G</i>Ctx *<i>G</i>_create()</tt>
+Creates a CnC graph context (<tt><i>G</i>Ctx</tt>) struct for use in the CnC computation.
+Since the runtime stores much of the information about an executing CnC graph within this structure,
+this is usually the first CnC function called within a CnC application.
+
 ### <tt>void <i>G</i>_destroy(<i>G</i>Ctx *ctx)</tt>
-### <tt>void <i>G</i>_await(<i>G</i>Ctx *ctx)</tt>
+Frees memory used by the CnC graph's internal data structures (e.g. the item collections).
+After this call, the graph context is no longer valid.
+
+### <tt>void <i>G</i>_await(cncTag_t <i>t0</i>, ..., cncTag_t <i>tN</i>, <i>G</i>Ctx *ctx)</tt>
+Sets the tag for the finalizer pseudo-step.
 This function is typically called within the <tt><i>G</i>_cncInitialize</tt> function body.
+Typically we consider the computation complete when the inputs for the finalizer pseudo-step are available,
+which is why the CnC graph execution "awaits" the values computed via the provided tag.
+
 
 ## CnC step operations
 
 ### <tt>void cncPrescribe_<i>S</i>(cncTag_t <i>t0</i>, ..., cncTag_t <i>tN</i>, <i>G</i>Ctx *ctx)</tt>
+Prescribe an instance of a step from the collection <tt><i>S</i></tt> with the given tag.
+Prescriptions should only be made from the <tt><i>G</i>_cncInitialize</tt> function,
+or from step functions within the same CnC graph instance.
+
 
 ## CnC item operations
 
 ### <tt><i>T</i> *cncItemCreate_<i>I</i>()</tt>
+Allocates memory for an instance of an item from collection <tt><i>I</i></tt>.
+The size of the item is automatically inferred from the type associated with the
+collection <tt><i>I</i></tt> in the CnC graph spec (i.e. <tt>sizeof(<i>T</i>)</tt>).
+
 ### <tt><i>T</i> *cncItemCreateVector_<i>I</i>(size_t count)</tt>
+Same as <tt><i>T</i> *cncItemCreate_<i>I</i>()</tt>,
+except that it allocates enough memory for an item consisting of a vector (i.e., a <tt><i>T</i>[]</tt>),
+with the given <tt>count</tt> of elements in the vector.
+
 ### <tt><i>T</i> *cncItemCreateSized_<i>I</i>(size_t bytes)</tt>
+Allocates a given number of <tt>bytes</tt> of memory for 
 This variant is useful for items with flexibly-sized types.
+
 ### <tt>void cncItemDestroy(void *item)</tt>
+Frees the memory associated with the given <tt>item</tt> value.
+Note that this function does not use the graph context.
+Freeing the item value will not free any memory for entries in item collections that are associated with this value.
 
 ### <tt>void cncPut_<i>I</i>(<i>T</i> *item, cncTag_t <i>k0</i>, ..., cncTag_t <i>kN</i>, <i>G</i>Ctx *ctx)</tt>
-Note that there's no corresponding "get" operation. The gets are handled automatically in the generated code.
+Associates the value given in <tt>item</ii>, with the given key, in the collection <tt><i>I</i></tt>.
+The <tt>item</tt> argument must be created by a call to one of the <tt>cncItemCreate<i>*</i>_<i>I</i>()</tt> family of functions.
+Note that there's no corresponding "get" operation, since the gets are handled automatically in the generated code.
+
 
 ## Miscellaneous functions and macros
 
 ### <tt>CNC_REQUIRE(condition, format_str, format_args...)</tt>
+This is just a convenience macro for checking required conditions in the code,
+and failing with an error message if the condition isn't met.
+The error message uses a <tt>printf</tt>-style format string with variable arguments.
+This macro provides no CnC-specific functionality, but is provided for convenience in writing CnC applications.
+
 ### <tt>CNC_SHUTDOWN_ON_FINISH(graph_context_ptr)</tt>
+Sets a trigger to automatically terminate the application when the graph execution is completely finished
+(i.e., all prescribed steps have completed, and the initializer and finalizer pseudo-steps have also completed).
+
 ### <tt>CNC_SHUTDOWN_ON_FINALIZE(graph_context_ptr)</tt>
+Sets a trigger to automatically terminate the application as soon as the finalizer pseudo-step completes
+(i.e., it doesn't wait for any straggling step function computations or even the initializer).
+It is usually better to use <tt>CNC_SHUTDOWN_ON_FINISH</ii> when possible.
 
 ### <tt>void *cncMalloc(size_t bytes)</tt>
-### <tt>void cncFree(void *ptr)</tt>
+Some implementations of the CnC runtime require the use of special-purpose memory allocators.
+This is a wrapper for the special-purpose runtime allocator.
+The pointer returned by this function should only be considered valid within of the current step (or pseudo-step).
+Using the pointer outside of that scope results in undefined behavior.
 
+### <tt>void cncFree(void *ptr)</tt>
+Frees memory allocated by <tt>cncMalloc</tt>.
+Should be called from within the same step (or pseudo-step) as the matching <tt>cncMalloc</tt> call,
+otherwise the behavior is undefined.
