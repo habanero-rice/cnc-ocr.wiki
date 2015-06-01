@@ -84,7 +84,7 @@ Note that this function does not use the graph context.
 Freeing the item value will not free any memory for entries in item collections that are associated with this value.
 
 ### <tt>void cncPut_<i>I</i>(<i>T</i> *item, cncTag_t <i>k0</i>, ..., cncTag_t <i>kN</i>, <i>G</i>Ctx *ctx)</tt>
-Associates the value given in <tt>item</ii>, with the given key, in the collection <tt><i>I</i></tt>.
+Associates the value given in <tt>item</tt>, with the given key, in the collection <tt><i>I</i></tt>.
 The <tt>item</tt> argument must be created by a call to one of the <tt>cncItemCreate<i>*</i>_<i>I</i>()</tt> family of functions.
 Note that there's no corresponding "get" operation, since the gets are handled automatically in the generated code.
 
@@ -104,7 +104,7 @@ Sets a trigger to automatically terminate the application when the graph executi
 ### <tt>CNC_SHUTDOWN_ON_FINALIZE(graph_context_ptr)</tt>
 Sets a trigger to automatically terminate the application as soon as the finalizer pseudo-step completes
 (i.e., it doesn't wait for any straggling step function computations or even the initializer).
-It is usually better to use <tt>CNC_SHUTDOWN_ON_FINISH</ii> when possible.
+It is usually better to use <tt>CNC_SHUTDOWN_ON_FINISH</tt> when possible.
 
 ### <tt>void *cncMalloc(size_t bytes)</tt>
 Some implementations of the CnC runtime require the use of special-purpose memory allocators.
