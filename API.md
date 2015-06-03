@@ -75,7 +75,7 @@ except that it allocates enough memory for an item consisting of a vector (i.e.,
 with the given <tt>count</tt> of elements in the vector.
 
 ### <tt><i>T</i> *cncItemCreateSized_<i>I</i>(size_t bytes)</tt>
-Allocates a given number of <tt>bytes</tt> of memory for 
+Allocates a given number of <tt>bytes</tt> of memory for an instance of an item from collection <tt><i>I</i></tt>.
 This variant is useful for items with flexibly-sized types.
 
 ### <tt>void cncItemDestroy(void *item)</tt>
