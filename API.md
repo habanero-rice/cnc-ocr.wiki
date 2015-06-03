@@ -47,6 +47,10 @@ this is usually the first CnC function called within a CnC application.
 Frees memory used by the CnC graph's internal data structures (e.g. the item collections).
 After this call, the graph context is no longer valid.
 
+### <tt>void <i>G</i>_launch(<i>G</i>Args *args, <i>G</i>Ctx *ctx)</tt>
+Launches the CnC graph. This is essentially the "prescribe" action for the initializer pseudo-step.
+The <tt>args</tt> parameter may be <tt>NULL</tt> if the initializer function does not require any arguments.
+
 ### <tt>void <i>G</i>_await(cncTag_t <i>t0</i>, ..., cncTag_t <i>tN</i>, <i>G</i>Ctx *ctx)</tt>
 Sets the tag for the finalizer pseudo-step.
 This function is typically called within the <tt><i>G</i>_cncInitialize</tt> function body.
