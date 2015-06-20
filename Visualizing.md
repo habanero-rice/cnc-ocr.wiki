@@ -1,4 +1,4 @@
-Event graph visualization guide
+Computation graph visualization guide
 ============
 
 This page will describe usage of the included runtime graph visualization tool, `CnCDebugGraph`. The page assumes that you are already capable of compiling and running a program, which is outlined in [Workflow](Workflow).
@@ -17,7 +17,7 @@ written to the file "cnc_events.log".
 ```
 CnCDebugGraph cnc_events.log
 ```
-The visualizer tool will construct the event graph based on the runtime log
+The visualizer tool will construct the computation graph based on the runtime log
 of the program and output it in DOT format to standard out, which can be
 piped into GraphViz, for example.
 Assuming GraphViz is installed and available on the
@@ -25,7 +25,7 @@ PATH, an animated version of the graph can be produced:
 ```
 CnCDebugGraph cnc_events.log --html
 ```
-This command will construct the event graph, then call GraphViz to render
+This command will construct the computation graph, then call GraphViz to render
 it in SVG format, which is embeddd into HTML along with JavaScript code to
 animate the graph based on runtime ordering information. The entire
 standalone HTML is printed to standard out.
