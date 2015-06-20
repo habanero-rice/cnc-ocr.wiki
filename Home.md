@@ -20,6 +20,7 @@ and see how to develop OCR applications using the CnC-OCR toolchain.
 * [Installation and setup](Setup)
 * [Workflow and toolchain overview](Workflow)
 * [Visualizing computation graphs](Visualizing)
+* [Using inverse step functions](Inverse)
 
 ### Tutorials
 
