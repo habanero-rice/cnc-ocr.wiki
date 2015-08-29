@@ -31,4 +31,5 @@ animate the graph based on runtime ordering information. The entire
 standalone HTML is printed to standard out.
 
 Other options can be examined by passing the -h argument.
+![Example on 4 choose 2](http://i.imgur.com/JPnLU0C.png)
 
