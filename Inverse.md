@@ -1,3 +1,6 @@
+***:bangbang:
+CnC-OCR has been incorporated into the Habanero CnC Framework. Please refer to [habanero-rice/cnc-framework](https://github.com/habanero-rice/cnc-framework) for the latest CnC-OCR source code and documentation.*** 
+
 Examining the specification graph
 ================
 This page describes usage of the step inverse tool, which computes the inverse functions of step definitions (solves for input tags in terms of output collections and steps). The page makes the assumption that the reader is familiar with the [Workflow](Workflow) and [Visualizing computation graphs](Visualizing) sections.

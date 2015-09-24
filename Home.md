@@ -1,8 +1,8 @@
+***:bangbang:
+CnC-OCR has been incorporated into the Habanero CnC Framework. Please refer to [habanero-rice/cnc-framework](https://github.com/habanero-rice/cnc-framework) for the latest CnC-OCR source code and documentation.*** 
+
 CnC-OCR
 =======
-
-***Note: The current source code for CnC-OCR is no longer hosted in this GitHub repository.
-Please see the [installation and setup](Setup) section for instructions on how to clone from the X-Stack public Git server.***
 
 ## What is CnC-OCR?
 

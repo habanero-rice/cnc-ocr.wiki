@@ -1,3 +1,6 @@
+***:bangbang:
+CnC-OCR has been incorporated into the Habanero CnC Framework. Please refer to [habanero-rice/cnc-framework](https://github.com/habanero-rice/cnc-framework) for the latest CnC-OCR source code and documentation.*** 
+
 # The Graph Spec Language
 
 CnC-OCR uses a graph specification file to generate a lot of the scaffolding code needed to interface CnC with the Open Community Runtime (OCR). It also uses the graph spec to generate some skeleton code for the user's CnC step functions. This page explains the ASCII representation used for this declarative CnC graph specification.
